@@ -1,0 +1,190 @@
+/* ── EDITABLE FIELDS (admin mode only) ── */
+
+/* Clickable text fields */
+.editable-field {
+  cursor: pointer;
+  position: relative;
+  transition: background 0.15s;
+  border-radius: 1px;
+}
+.editable-field:hover {
+  background: rgba(196, 163, 90, 0.12);
+  outline: 1px dashed rgba(196, 163, 90, 0.5);
+  outline-offset: 2px;
+}
+.editable-pencil {
+  display: none;
+  position: absolute;
+  top: -10px;
+  right: -4px;
+  font-size: 0.65rem;
+  background: var(--gold);
+  color: white;
+  padding: 1px 5px;
+  line-height: 1.6;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 10;
+}
+.editable-field:hover .editable-pencil {
+  display: block;
+}
+.editable-empty {
+  color: rgba(196, 163, 90, 0.6);
+  font-style: italic;
+  font-size: 0.85em;
+}
+
+/* Inline editing wrap */
+.editable-editing-wrap {
+  position: relative;
+}
+.inline-edit-actions {
+  display: flex;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 50;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+.ie-save {
+  background: var(--forest);
+  color: white;
+  border: none;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s;
+  font-family: 'Jost', sans-serif;
+}
+.ie-save:hover { background: var(--moss); }
+.ie-cancel {
+  background: var(--sand);
+  color: var(--text);
+  border: none;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  font-family: 'Jost', sans-serif;
+  transition: background 0.15s;
+}
+.ie-cancel:hover { background: #d4c9b0; }
+
+/* Image wrapper */
+.editable-image-wrap {
+  position: relative;
+  overflow: hidden;
+}
+.editable-admin {
+  cursor: pointer;
+}
+.image-edit-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 38, 32, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.editable-admin:hover .image-edit-overlay {
+  opacity: 1;
+}
+.image-edit-overlay span {
+  background: var(--gold);
+  color: var(--dark);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+}
+
+/* Image URL popup */
+.inline-edit-popup {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: white;
+  border-top: 2px solid var(--gold);
+  padding: 1.2rem;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.15);
+  animation: fadeUp 0.2s ease;
+}
+.inline-edit-popup label {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--light-text);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.inline-edit-popup input {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--sand);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.88rem;
+  outline: none;
+  margin-bottom: 0.6rem;
+}
+.inline-edit-popup input:focus { border-color: var(--forest); }
+.image-preview {
+  width: 100%;
+  max-height: 120px;
+  object-fit: cover;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+.popup-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.popup-save {
+  flex: 1;
+  padding: 0.6rem;
+  background: var(--forest);
+  color: white;
+  border: none;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.popup-save:hover:not(:disabled) { background: var(--moss); }
+.popup-save:disabled { opacity: 0.6; cursor: not-allowed; }
+.popup-cancel {
+  padding: 0.6rem 1rem;
+  background: var(--sand);
+  color: var(--text);
+  border: none;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+/* Admin mode indicator bar */
+body.admin-mode::before {
+  content: '⚙ Admin Mode — Click any text or image to edit';
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  background: var(--forest);
+  color: var(--gold);
+  text-align: center;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.5rem;
+  pointer-events: none;
+}
